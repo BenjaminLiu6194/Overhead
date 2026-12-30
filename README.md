@@ -4,7 +4,7 @@
 
 Hear a plane outside? Turn the ring to zoom in, tap the aircraft to identify it, or look back at the flights that passed nearby.
 
-Christmas gift for the GOAT Ethan Chu, also known as Avgeek Ethan.
+Christmas gift for the GOAT and my friend Ethan Chu, also known as Avgeek Ethan.
 
 | I want to… | Start here |
 | --- | --- |
