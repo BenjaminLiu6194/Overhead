@@ -1,8 +1,8 @@
-# Overhead rear cap · R3
+# Cap
 
-Print **one [Grip-R3-Cap.stl](Grip-R3-Cap.stl)** for each stand. This is the extra-firm cap that held securely on the original build. The four spring arms each have two raised teeth that grip the threads behind the Dial’s orange retaining ring.
+Print **one [cap](Grip-R3-Cap.stl)** for either [stand](../../START-HERE.md#print-the-stand-and-cap). Four spring arms grip the exposed threads behind the Dial’s orange retaining ring. The cap held securely on the original build.
 
-![The airplane engraving on the back and the four toothed spring arms inside the R3 cap](Preview.png)
+![The airplane engraving on the outside and four spring arms inside the cap](Preview.png)
 
 ## Print the cap
 

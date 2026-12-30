@@ -1,7 +1,6 @@
-OVERHEAD   /   R3 EXTRA-FIRM REAR CAP
+OVERHEAD   /   CAP
 
-Print one Grip-R3-Cap.stl for each stand. The toothed grip held securely
-on the original build. Check the fit on your print before reconnecting USB.
+Print one cap for either stand. Check the fit before reconnecting USB.
 
 Bambu Lab P1S starting settings
     PLA, 0.4 mm nozzle, 0.20 mm layers, 100% scale

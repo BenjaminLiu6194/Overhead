@@ -1,6 +1,6 @@
-# How Overhead works
+# Feature documentation
 
-[Overview](README.md) · [Build and upload](START-HERE.md) · [Controls](START-HERE.md#test-the-controls)
+[Overview](README.md) · [Build instructions](START-HERE.md) · [Controls](START-HERE.md#test-the-controls)
 
 The Dial answers three different questions about a plane. Its **position** comes from a live traffic report. Its **model** comes from a type code and a local catalog. Its **destination** is a separate estimate that the Dial checks against the aircraft’s movement. A wrong airport can appear alongside an accurate position and model.
 
@@ -134,13 +134,13 @@ A two-second physical hold or one hour of inactivity starts standby. The display
 
 ![Side view of the stand with its front on the build plate and an enlarged view of the overlapping layers](Hardware/Stand-v2/Overhead-Print-Angle.png)
 
-The [plain stand](Hardware/Stand-v2/Overhead-Plain-v2.stl) and [LOOK UP stand](Hardware/Stand-v2/Overhead-Look-Up-v2.stl) share a 45.10 mm opening and a 2.80 mm clamping surface. The Dial goes in from the front and its original nut secures it from behind. The finished stand leans back 30° and is about 58 mm wide, 104 mm deep and 99 mm tall.
+Both [stand styles](START-HERE.md#print-the-stand-and-cap) share a 45.10 mm opening and a 2.80 mm clamping surface. The Dial goes in from the front and its original nut secures it from behind. The finished stand leans back 30° and is about 58 mm wide, 104 mm deep and 99 mm tall.
 
 In print orientation the foot rises **60° above the bed**. At a 0.20 mm layer height, each layer shifts sideways by about 0.115 mm. A 0.45 mm line still overlaps about 74% of the line below it. This is why the suggested setup starts with supports off. Check the actual toolpaths in your slicer. The 0.60 mm recessed letters close over on layer four at that layer height.
 
 ### How the stand and cap fit together
 
-The stock orange retaining ring clamps the Dial to either stand. The [extra-firm R3 rear cap](Hardware/Rear-Cap-R3/Grip-R3-Cap.stl) then presses over the exposed threads. Its four spring arms each carry two teeth. These flex over the thread peaks and grip them from opposite sides. The toothed design held securely on the original build.
+The stock orange retaining ring clamps the Dial to either stand. The [cap](Hardware/Rear-Cap-R3/README.md) then presses over the exposed threads. Its four spring arms each carry two teeth. These flex over the thread peaks and grip them from opposite sides. The cap held securely on the original build.
 
 The stand’s 45.10 mm opening lets the threaded body pass through. The cap measures 40.40 mm across the unloaded teeth so they spring outward during installation. Keep both parts at 100% scale. Align the 16 mm notch with USB-C and follow the [cap fitting instructions](Hardware/Rear-Cap-R3/README.md).
 

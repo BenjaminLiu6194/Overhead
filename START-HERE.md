@@ -1,8 +1,8 @@
-# Build your own Overhead
+# Build instructions
 
-[Overview](README.md) · [How it works](HOW-IT-WORKS.md) · [Troubleshooting](#troubleshooting)
+[Overview](README.md) · [Feature documentation](HOW-IT-WORKS.md) · [Troubleshooting](#troubleshooting)
 
-Get a working radar on the bare Dial first. The offline demo tests the hardware and upload. Live mode adds Wi-Fi and aircraft data. Print the stand and rear cap after both work so the rear buttons and USB port stay easy to reach.
+Get a working radar on the bare Dial first. The offline demo tests the hardware and upload. Live mode adds Wi-Fi and aircraft data. Print the stand and cap after both work so the rear buttons and USB port stay easy to reach.
 
 [Parts](#1-gather-the-parts) · [Apps](#2-download-the-project-and-apps) · [Board package](#3-install-the-m5stack-board-package) · [Libraries](#4-install-the-arduino-libraries) · [USB](#5-connect-the-dial) · [Demo](#6-upload-the-offline-demo) · [Live mode](#7-switch-to-live-traffic) · [Printing](#8-print-and-assemble)
 
@@ -17,10 +17,10 @@ Get a working radar on the bare Dial first. The offline demo tests the hardware 
 | 1 | Mac, Windows or Linux computer with internet | Install the tools and upload the firmware. The computer can be disconnected afterward. |
 | 1 | 5 V USB power source | Use the computer during setup. For the desk, reuse a USB wall adapter or a power bank that stays on at low current. |
 | 1 | Internet-connected 2.4 GHz Wi-Fi network | Needed for live traffic only. Have its name and password ready. Avoid networks requiring a browser sign-in. |
-| 1 | **Bambu Lab 3D printer** (P1S recommended) | Use a 0.4 mm nozzle and [Bambu Studio](https://bambulab.com/en/download/studio) to print the stand and rear cap. |
+| 1 | **Bambu Lab 3D printer** (P1S recommended) | Use a 0.4 mm nozzle and [Bambu Studio](https://bambulab.com/en/download/studio) to print the stand and cap. |
 | About 75 g | **PLA filament** (recommended) | Allow about 53 g for the stand and 9 g for the cap, with a little extra for the first layer and purge. Check your slicer’s estimate. |
 
-Print **one stand and one rear cap** using the [files in step 8](#8-print-and-assemble). Keep the Dial’s original retaining ring for assembly.
+Print **one stand and one cap** using the [files in step 8](#8-print-and-assemble). Keep the Dial’s original retaining ring for assembly.
 
 The basic build uses one cable. The display, controls and Wi-Fi are built in. Leave the green power terminal and both expansion ports empty. You can skip soldering, an antenna, a separate ESP32, a Raspberry Pi and an API subscription. The [external indicator light](HOW-IT-WORKS.md#optional-nearby-light) is optional.
 
@@ -132,19 +132,18 @@ constexpr bool COARSE_QUERY = true;
 
 ### Print the stand and cap
 
-Choose one of the two stand styles. Print the same extra-firm R3 cap for either stand. Both stands fit the Dial’s original retaining ring. No additional printed ring is needed.
+Print **one stand and one cap**. Both stands fit the same cap and use the Dial’s original retaining ring. Click a part name to open its STL.
 
-| Part | Quantity | STL |
-| --- | --- | --- |
-| Stand | 1 | [Plain](Hardware/Stand-v2/Overhead-Plain-v2.stl) or [LOOK UP](Hardware/Stand-v2/Overhead-Look-Up-v2.stl) |
-| Rear cap | 1 | [Extra-firm R3 with grip teeth](Hardware/Rear-Cap-R3/Grip-R3-Cap.stl) |
+| [Stand plain](Hardware/Stand-v2/Overhead-Plain-v2.stl) | [Stand with text](Hardware/Stand-v2/Overhead-Look-Up-v2.stl) | [Cap](Hardware/Rear-Cap-R3/Grip-R3-Cap.stl) |
+| :---: | :---: | :---: |
+| <img src="Hardware/Stand-v2/Plain-Preview.png" height="170" alt="Stand with a smooth front"> | <img src="Hardware/Stand-v2/Look-Up-Preview.png" height="170" alt="Stand with LOOK UP recessed in the front"> | <img src="Hardware/Rear-Cap-R3/Preview.png" width="250" alt="Inside and outside of the same cap"> |
 
 1. In **Bambu Studio**, select your printer, installed nozzle, build plate and PLA profile. Use one plate per part so you can apply the different wall settings below. Each STL is in millimeters and already oriented for printing.
-2. Import the stand. Keep its broad front face on the bed, with the foot rising diagonally. On the LOOK UP version the lettering appears reversed from above on layer one. Leave it that way. [See the orientation diagram](HOW-IT-WORKS.md#why-the-stand-prints-face-down).
+2. Import the stand. Keep its broad front face on the bed, with the foot rising diagonally. On the stand with text the lettering appears reversed from above on layer one. Leave it that way. [See the orientation diagram](HOW-IT-WORKS.md#why-the-stand-prints-face-down).
 3. Import the cap on the second plate with the airplane engraving against the bed and the opening facing up. Keep the four slots around the spring arms clear of supports.
 4. Apply the following starting settings for a **Bambu Lab P1S with a 0.4 mm nozzle and PLA**.
 
-| Bambu Studio setting | Stand | Rear cap |
+| Bambu Studio setting | Stand | Cap |
 | --- | --- | --- |
 | Scale | 100% | 100% |
 | First and subsequent layer heights | 0.20 mm | 0.20 mm |
@@ -161,7 +160,7 @@ Choose one of the two stand styles. Print the same extra-firm R3 cap for either 
 1. Disconnect USB. Leave the small screws and the Stamp-S3A module in place. Unscrew the large orange retaining ring from the back of the Dial.
 2. Stand the print on its foot. Slide the threaded body in from the **front**, with the orange face toward you, the top marker up and USB-C pointing down.
 3. Thread the original ring back on from behind. Tighten it by hand until the body stays put. Turn the front ring through a full rotation and check that the screen still clicks.
-4. Leave the retaining ring installed. Clear loose strands from the [toothed cap](Hardware/Rear-Cap-R3/README.md) and align the notch with USB-C. Press the open end over the exposed threads until the rim meets the retaining ring. Stop if it binds or the plastic turns white.
+4. Leave the retaining ring installed. Clear loose strands from the [cap](Hardware/Rear-Cap-R3/README.md) and align the notch with USB-C. Press the open end over the exposed threads until the rim meets the retaining ring. Stop if it binds or the plastic turns white.
 5. Check that the cap stays seated under a gentle pull. Plug USB-C back in, route the cable loosely behind the stand and power it from a 5 V USB adapter. Confirm the plug seats fully, the stand rests flat and the live map returns.
 
 The screen enters standby after an hour of inactivity. Unplug USB for a full power-off on this USB-only build.
@@ -187,4 +186,4 @@ If uploads stall, close Serial Monitor and disconnect USB. On the back, find the
 | `searching`, `route unknown` or the wrong airport | Keep one airline card open. Check the [route diagnostics](HOW-IT-WORKS.md#check-a-questionable-route) before changing Wi-Fi or reflashing. |
 | Screen goes dark or the power bank switches off | Tap or click to wake. If it lost power, use a wall adapter or a bank with an always-on mode. |
 
-[Back to the project](README.md) · [Explore the internals and edit the code](HOW-IT-WORKS.md)
+[Back to the project](README.md) · [Feature documentation](HOW-IT-WORKS.md)
