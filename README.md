@@ -2,7 +2,7 @@
 
 A desktop flight radar for the M5Stack Dial v1.1. Identify the plane you can hear outside or look back at what flew overhead.
 
-Christmas gift for the Go Ethan Chu, also known as Avgeek Ethan.
+Christmas gift for the goat Ethan Chu, also known as Avgeek Ethan.
 
 **[Start here to edit the code and upload to the Dial](START-HERE.md)**
 
