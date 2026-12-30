@@ -1,97 +1,177 @@
-# Overhead v4 for M5Dial v1.1
+# Build your own Overhead V4
 
-Open **Overhead/Overhead.ino** from this folder in Arduino IDE. Keep the ten sketch files together. Use the **Config.h** tab for settings. This copy starts in demo mode with simulated traffic and no Wi-Fi connection.
+[Overview](README.md) · [How it works](HOW-IT-WORKS.md) · [Troubleshooting](#troubleshooting)
 
-## Upgrade and try the aircraft profiles
+Get a working radar on the bare Dial first. The offline demo tests the hardware and upload. Live mode adds Wi-Fi and aircraft data. Print the stand after both work so the rear buttons and USB port stay easy to reach.
 
-1. Unzip this package into a new folder. Keep your existing v3 sketch as a backup. No new Arduino libraries are required.
-2. For a preview, keep DEMO set to true, upload, tap a plane and turn the dial. The initial 10 NM view includes a 777, A380, 747, Cessna 172, Dash 8 and CRJ. Zoom out to 15 NM to find the 787. Simulated traffic moves over time.
-3. For live use, copy your own v3 Config.h into the new Overhead folder before opening the sketch, or enter your settings as described below. Confirm DEMO is false, then upload. This download contains no private Wi-Fi or home settings.
+[Parts](#1-gather-the-parts) · [Apps](#2-download-the-project-and-apps) · [Board package](#3-install-the-m5stack-board-package) · [Libraries](#4-install-the-arduino-libraries) · [USB](#5-connect-the-dial) · [Demo](#6-upload-the-offline-demo) · [Live mode](#7-switch-to-live-traffic) · [Printing](#8-print-and-assemble)
 
-Each flight and pass shows an original side profile selected from the type code supplied by the feed. The 104 illustrations cover 118 codes. Similar variants sometimes share a profile. The drawings are scaled individually for readability, with details simplified at screen resolution. A side view may hide engines on the opposite side. The graphic identifies a type and does not indicate the direction of travel. Use TRACK (DEG) for that.
+## 1. Gather the parts
 
-An unsupported code shows a radar marker and the code. Missing types show TYPE UNKNOWN. The lookup runs locally with no image downloads. The compact airport pair appears when a route is available. See AIRCRAFT.md for the code list.
+### Bill of materials
 
-## Flight and pass cards
+| Quantity | Item | What to use it for |
+| --- | --- | --- |
+| 1 | [M5Stack Dial v1.1, SKU K130-V11](https://docs.m5stack.com/en/core/Dial_v1.1) | The complete round unit with Stamp-S3A, 8 MB flash, touchscreen, push button and rotating ring. Keep the threaded rear mounting nut for assembly. |
+| 1 | USB-C **data** cable | Connect the USB-C end to the Dial. Use USB-A or USB-C at the computer end. A charging-only cable can light the screen but cannot upload code. |
+| 1 | Mac, Windows or Linux computer with internet | Install the tools and upload the firmware. The computer can be disconnected afterward. |
+| 1 | 5 V USB power source | Use the computer during setup. For the desk, reuse a USB wall adapter or a power bank that stays on at low current. |
+| 1 | Internet-connected 2.4 GHz Wi-Fi network | Needed for live traffic only. Have its name and password ready. Avoid networks requiring a browser sign-in. |
 
-Tap the yellow UAL857 aircraft in the demo to see the sample SFO to PVG route. All demo details are simulated. Other sample flights show just the identifier when the route is unavailable. Turn the dial to browse, tap to return, or click the display to view nearby passes. The included preview uses example values.
+**For the enclosure** use a 3D printer or print service, PLA and the [stand files](Hardware/Stand-v2). The reference setup is a Bambu Lab P1S with a 0.4 mm nozzle. Allow about 75 g of PLA for one stand, the test pieces and one optional cap, plus extra for retries. A reference slice used about 53 g for the stand alone.
 
-- Airport codes show the likely origin and destination from [ADSBDB](https://www.adsbdb.com/). They can be missing or outdated and do not confirm diversions. Multi-leg matches with an intermediate stop are omitted. A route on a past pass is a callsign match, not a historical flight record.
-- In live mode the Dial sends the selected airline-style callsign to ADSBDB over HTTPS after a short pause. It does not send Wi-Fi credentials or home coordinates to ADSBDB. Set LOOK_UP_ROUTES to false to turn off that lookup. ROUTE_DELAY_MS and ROUTE_CACHE_MINUTES control selection delay and temporary memory caching. A request may wait for the next traffic refresh.
-- The card shows an airline from the route or a common callsign prefix, and expands common type codes. Other types keep their ICAO code. When there is no callsign the ID can be a registration or transponder address.
-- Altitude is barometric. Speed is over the ground in knots. Track is motion clockwise from true north, in degrees and compass points. Distance is horizontal from home. Vertical rate uses barometric data first, then geometric data. Missing measurements show dashes.
-- CLOSEST PASS / LOCAL shows the local date and time of the closest recorded pass using LOCAL_TZ. Current flight cards omit the position time to make space for the aircraft.
+The basic build uses one cable. The display, controls and Wi-Fi are built in. Leave the green power terminal and both expansion ports empty. You can skip soldering, an antenna, a separate ESP32, a Raspberry Pi and an API subscription. The [external indicator light](HOW-IT-WORKS.md#optional-nearby-light) is optional.
 
-## Choose the board settings first
+## 2. Download the project and apps
 
-The original 1.25 MiB application slot fits the demo. The live build needs a larger slot for Wi-Fi and HTTPS. For the 8 MB ESP32-S3 reported by your Dial, choose these entries in the Tools menu after selecting the board.
+1. On the [Overhead repository](https://github.com/BenjaminLiu6194/Overhead), choose **Code → Download ZIP**. If someone gave you the project ZIP, start with that file. A private repository requires access to download.
+2. Extract the entire ZIP. Open the folder containing this guide, then locate [Overhead/Overhead.ino](Overhead/Overhead.ino). Keep the inner folder named `Overhead` and leave the nine `.h` files beside the `.ino`. Arduino calls this folder a *sketch*.
+3. Install **[Arduino IDE 2](https://www.arduino.cc/en/software/)** for your operating system. These steps use the desktop application, tested with 2.3.11. Open it and let the first-time setup finish.
+4. If printing on a Bambu printer, install [Bambu Studio](https://bambulab.com/en/download/studio) ([official releases](https://github.com/bambulab/BambuStudio/releases)). You can leave it closed until step 8.
 
-| Tools menu | Selection |
+You only need the Arduino app to program the Dial. It includes **Boards Manager** for the hardware and **Library Manager** for the code that drives it.
+
+## 3. Install the M5Stack board package
+
+1. On **macOS**, open **Arduino IDE → Settings**. On **Windows or Linux**, open **File → Preferences**.
+2. Find **Additional boards manager URLs** near the bottom. Click the list button and add this URL on its own line. Keep any existing URLs.
+
+   ```text
+   https://static-cdn.m5stack.com/resource/arduino/package_m5stack_index.json
+   ```
+
+3. Click **OK** in both windows. Wait for the board index to refresh.
+4. Open **Boards Manager** in the left sidebar. Search for `M5Stack`. Select **M5Stack** by **M5Stack official**, choose version **3.2.2** in the version menu and click **Install**. Wait until it says **Installed**.
+5. Choose **Tools → Board → M5Stack → M5Dial**. If you use the board search box instead, search for `M5Dial` and pick the entry under M5Stack.
+
+The board package is named **M5Stack**. The board and its driver library are both named **M5Dial**.
+
+[M5Stack board installation guide](https://docs.m5stack.com/en/arduino/arduino_board) · [Arduino preferences screenshots](https://support.arduino.cc/hc/en-us/articles/360016466340-Add-third-party-platforms-to-the-Boards-Manager-in-Arduino-IDE)
+
+## 4. Install the Arduino libraries
+
+Open **Library Manager** in the left sidebar. Search for the names below. To reproduce the tested build, install them in this order using each result’s version menu. If prompted about missing dependencies, choose **Install All**. Confirm each installed version afterward.
+
+| Search name | Tested version | Purpose |
+| --- | --- | --- |
+| `M5GFX` | 0.3.2 | Screen and drawing operations |
+| `M5Unified` | 0.3.2 | Board hardware, input and power support |
+| `M5Dial` | 1.0.3 | Dial-specific driver, including the encoder |
+
+Wi-Fi, HTTPS, FreeRTOS and `cJSON` come with the board package. Leave `USE_BEACON` at `0`. The default build needs no LED library.
+
+[Library Manager instructions](https://support.arduino.cc/hc/en-us/articles/5145457742236-Install-libraries-in-the-Arduino-IDE)
+
+## 5. Connect the Dial
+
+1. In the IDE, choose **File → Open** and select `Overhead/Overhead.ino`. You should see `Config.h`, `Screen.h` and other tabs. If a tab is hidden, use the tab list at the right edge of the editor.
+2. Note the entries under **Tools → Port** before plugging in. Connect the cable directly from the computer to the rear USB-C socket. A factory app may start.
+3. Choose the port that appeared under **Tools → Port**. Typical names are `/dev/cu.usbmodem…` on macOS, `COM…` on Windows or `/dev/ttyACM…` on Linux. If several appear, unplug the Dial and check which one disappears. If the IDE calls it an unknown device, select **M5Dial** manually.
+4. Open **Tools** and check the following settings. These labels correspond to the M5Stack 3.2.2 package.
+
+### Choose the board settings first
+
+| Tools menu | Choose |
 | --- | --- |
-| Board | M5Dial |
-| Flash Size | 8MB (64Mb) |
-| Partition Scheme | 8M with spiffs (3MB APP/1.5MB SPIFFS) |
-| USB CDC On Boot | Enabled |
-| Port | The Dial's /dev/cu.usbmodem… port |
+| Board | `M5Dial` |
+| Flash Size | `8MB (64Mb)` |
+| Partition Scheme | `8M with spiffs (3MB APP/1.5MB SPIFFS)` |
+| USB Mode | `Hardware CDC and JTAG` |
+| USB CDC On Boot | `Enabled` |
+| Upload Mode | `UART0 / Hardware CDC` |
+| Upload Speed | `921600` |
+| PSRAM | `Disabled` |
+| Erase All Flash Before Sketch Upload | `Disabled` |
 
-Changing the partition layout can make files stored in the old SPIFFS area inaccessible. Overhead uses no SPIFFS files. Leave full flash erase disabled. The verified app limit with this layout is 3,342,336 bytes.
+**Use the 8 MB partition scheme for both modes.** The demo and live builds both exceed the small 1.25 MiB app slot. The selected layout gives the sketch 3,342,336 bytes. Uploading replaces the existing app. Changing partitions can make old filesystem data inaccessible, so back up anything you need first.
 
-Upload with the arrow in Arduino IDE. If the port is missing, hold the rear G0 button while connecting the data cable, then release G0 and select the new port. After the upload finishes, unplug and reconnect normally with G0 released if the screen stays dark.
+## 6. Upload the offline demo
 
-## Test the controls
+1. Click the [Config.h](Overhead/Config.h) tab. Leave `constexpr bool DEMO = true;` in place. You can leave the network fields alone.
+2. Click **Verify** (check mark). Wait for compilation to finish. This checks the code without writing to the Dial. The first build may take a few minutes.
+3. Click **Upload** (right arrow). Wait for **Done uploading** before disconnecting the cable. If it stalls at `Connecting…`, follow [download mode](#enter-download-mode).
+4. The Dial should start on a moving radar at **10 NM**. Tap the yellow plane near the center immediately after startup. Its card should say **DEMO**, **UAL857**, **SFO → PVG** and **Boeing 777-300ER**. The route is a built-in example. If the planes have moved, tap a plane and turn the ring to find UAL857.
 
-- The white center mark is home. North is up. The distance label gives the radius of the outer ring. 10 NM means 18.52 km or about 11.5 miles from the center. Each inner ring marks one third of the current radius.
-- Turn the ring to zoom between 2, 5, 10, 15 and 25 NM. The nearest flight is yellow. A dot represents a plane at the rim or a report without a usable track. Footer labels may shift or hide when they would cover aircraft.
-- Tap a plane for details. An empty tap opens the closest visible flight. Turn to browse, then tap to return. The top of the flight card shows DEMO or adsb.fi.
-- Click the screen to see up to eight nearby passes. Hold it until it physically clicks and keep holding for two seconds to enter standby. Lift your finger before tapping to wake.
-- To test the timeout, temporarily set IDLE_SECONDS to 15 and upload. Wait ten seconds, turn the dial one notch, then wait another ten seconds. The screen should still be on. Five seconds later it should darken. Tap once to return to the radar without opening a card. Restore IDLE_SECONDS to 60 * 60 and upload again.
+### Test the controls
 
-## Center live flight data on your house
+A **tap** touches the glass. A **click** presses the display down until the button underneath moves, then releases it.
 
-1. In [Google Maps](https://maps.google.com), right-click the spot to use as the center. Click the pair of decimal numbers at the top to copy them. Keep these numbers and the Wi-Fi password private.
-2. In Config.h, put the first number in CENTER_LAT and the second in CENTER_LON. Use plain numbers without quotes. Keep the minus sign for longitude in California. The shipped example, 37.36 and -121.93, is near San Jose airport.
-3. Enter your 2.4 GHz network name and password inside the quotes for WIFI_NAME and WIFI_PASS. Escape any double quote or backslash with a backslash. LOCAL_TZ already uses Pacific time with daylight saving.
-4. Set DEMO to false, save, and upload again. The Dial should connect, sync its clock, then fetch aircraft. Wait for the first successful response and start at 10 or 25 NM. Tap a flight and check for adsb.fi on its card.
-5. Keep COARSE_QUERY true for privacy. Only a location rounded to the nearest 0.1 degree goes to adsb.fi over HTTPS. The feed request covers 30 NM so rounding leaves room for the full 25 NM map. The Dial computes positions and distances from the precise coordinates in Config.h. If you turn this option off, the query includes four decimal places.
-
-Before gifting the Dial, replace your Wi-Fi and coordinates with your friend's settings or reflash the original demo configuration. Use a clean copy of this ZIP when sharing source. Wi-Fi and location settings are compiled into live firmware.
-
-## Check accuracy
-
-Compare a callsign on the [adsb.fi map](https://globe.adsb.fi/) with the same flight on the Dial. Use north-up orientation and compare similar timestamps. An aircraft 5 NM east should be halfway from the center to the right edge at 10 NM. It should move to the rim when you zoom to 5 NM. Compare the horizontal distance, not the aircraft's altitude.
-
-The animation only draws a sweep. The feed waits 10 seconds between successful requests, plus network time. At 360 knots, an aircraft covers 1 NM in 10 seconds. A difference of that size can come from the timing alone. The website and Dial use the same network, so this checks the Dial's display and calculations, not the underlying accuracy of the receiver reports.
-
-The Dial keeps the closest 48 aircraft, excluding ground reports, missing coordinates and positions reported as more than 45 seconds old. Data coverage varies. This is a personal plane-spotting display. Do not rely on it for navigation or safety decisions.
-
-## Power and customization
-
-The default timeout counts one hour from the last touch, click or completed ring step. The radar stays dark until a tap or physical click. Turning the ring while dark does nothing. The first wake gesture is consumed. The selected zoom and pass history survive standby. No new passes are logged while asleep.
-
-Standby blanks the backlight, sleeps the LCD, stops animation and turns off the optional beacon. Live mode lets an in-progress request finish, discards it and turns off Wi-Fi. Once the radio stops, the ESP32-S3 can enter light sleep with wake inputs on GPIO14 and GPIO42. A timer checks the inputs periodically without illuminating the display. While connected to a USB host such as your Mac, the processor polls for touches to keep the serial port available. A wall charger or power bank lets it use light sleep. The touchscreen must remain powered for tap wake, so current draw is never zero. Test the display on a wall charger if a power bank shuts off under light load.
-
-| Config.h setting | Adjustment |
+| Try this | Expected result |
 | --- | --- |
-| IDLE_SECONDS | 3600 for one hour, 7200 for two hours, 0 for no idle timeout |
-| HOLD_MS | 2000 for a two-second physical hold, 0 disables manual standby |
-| TAP_TO_WAKE | false requires a physical press to wake |
-| TURN_EXTENDS_TIME | false makes rotation independent of the timer |
-| LIGHT_SLEEP | false keeps touch polling active even away from a computer |
-| KEEP_USB_ONLINE | true avoids losing USB serial during sleep when a host is detected |
-| RADAR_RADIUS_PX | 100 to 117, default 116 |
-| START_RANGE_NM | 2, 5, 10, 15 or 25 |
-| SHOW_NORTH, SHOW_NEAREST, SHOW_COUNT, SHOW_SWEEP | Set any to false to hide that element |
-| SCREEN_LEVEL | 1 to 255 |
-| NEAR_NM | Radius for pass history and the optional LED |
+| Turn the ring on the radar | Zoom between 2, 5, 10, 15 and 25 nautical miles (NM). The label is the distance from the center to the outer ring. |
+| Tap a plane or empty map space | Open that plane, or the nearest visible aircraft if you tapped empty space. The nearest aircraft is yellow. |
+| Turn the ring on a flight card | Browse aircraft inside the current range. Tap to return to the map. |
+| Click and release | View up to eight nearby passes within 1 NM. Turn to browse, then tap to return. An empty log says `NO PASSES`. |
+| Hold the screen down for two seconds, then release | Enter standby. Tap or click once to wake. Turning the ring alone does not wake the screen. |
 
-## Troubleshooting and verification
+## 7. Switch to live traffic
 
-- **EDIT CONFIG** means the network name is still a placeholder. **CHECK WI-FI** appears while connecting. If it persists, check credentials and 2.4 GHz support.
-- **SYNC CLOCK** requires internet time synchronization. **NETWORK / TLS** means a connection or certificate check failed. Keep certificate validation enabled. **HTTP 429** pauses requests for five minutes.
-- **NO TARGETS** means the feed returned no visible airborne aircraft within range. Try 25 NM. **STALE** clears old live positions until an update arrives.
-- If tap wake is unreliable, press the front button to wake and test with LIGHT_SLEEP set to false. If the USB port disappears, unplug and reconnect normally.
-- Both demo and live builds were compiled for M5Stack 3.2.2, M5Dial 1.0.3, M5Unified 0.3.2 and M5GFX 0.3.2. Control logic, the timer, simulated GPIO wake, Wi-Fi transitions, coordinates and sample feed parsing passed desktop simulations. Actual power consumption, touch wake and live data still need an on-device check. The preview is rendered from the sketch's drawing calls.
+Open **Config.h**. Edit the existing lines at the top. Do not paste a second set of declarations. This example uses a public location near San José airport and dummy credentials.
 
-Route data from [ADSBDB](https://www.adsbdb.com/). See [provider documentation and conditions](https://github.com/mrjackwills/adsbdb). The live route endpoint was not verified on the device.
+```cpp
+constexpr bool DEMO = false;
+constexpr char WIFI_NAME[] = "ExampleNetwork";
+constexpr char WIFI_PASS[] = "ExamplePassword";
+constexpr double CENTER_LAT = 37.36;
+constexpr double CENTER_LON = -121.93;
+constexpr char LOCAL_TZ[] = "PST8PDT,M3.2.0,M11.1.0";
+constexpr bool COARSE_QUERY = true;
+```
 
-Traffic data courtesy of [adsb.fi](https://adsb.fi/). Personal, non-commercial use only. [API and terms](https://github.com/adsbfi/opendata) · [M5Dial hardware](https://docs.m5stack.com/en/core/Dial_v1.1) · [Upload instructions](https://docs.m5stack.com/en/arduino/m5dial/program)
+1. Replace the two example strings with your network name and password. Keep the double quotes and semicolons. Inside a string, type `\"` for a literal quote and `\\` for a literal backslash.
+2. In [Google Maps](https://maps.google.com/), right-click your chosen map center and click the decimal coordinates to copy them. Put the first number in `CENTER_LAT` and the second in `CENTER_LON`, without quotes. Keep both signs. California longitudes are negative.
+3. Use the example `LOCAL_TZ` for US Pacific time. For US Eastern time use `"EST5EDT,M3.2.0,M11.1.0"`. This controls the local time shown for a pass. Keep `COARSE_QUERY = true` to round the map center sent to the traffic service.
+4. Confirm `DEMO = false` and `LOOK_UP_ROUTES = true`. Save, check the board and port, then click **Upload** again. Editing the file alone does not update the Dial.
+5. You may briefly see **Checking for WiFi** and **Syncing clock**. Wait for the radar. Zoom out to **25 NM**, tap an aircraft and look for **adsb.fi** at the top of its card. Leave an airline flight selected for a few seconds. If the card shows live altitude and speed but says `route unknown`, the live feed is working.
+
+**Keep your configured copy private.** Wi-Fi credentials and the exact center are compiled into live firmware. Never commit your edited `Config.h`, post your binary or send someone that working folder. Share a clean repository ZIP. To move the radar, edit the center and network as needed and upload again. There is no automatic GPS or phone setup.
+
+## 8. Print and assemble
+
+### Print the stand
+
+The three version labels refer to separate parts. **V4** is the firmware, **v2** is the stand, and **R3** is the optional rear cap. All supplied STL files use millimeters and are already oriented for the print bed. Keep **100% scale**.
+
+| Print in this order | File and purpose |
+| --- | --- |
+| Check the opening | [Stand-Fit-Ring.stl](Hardware/Stand-v2/Stand-Fit-Ring.stl) tests the 45.10 mm hole and 2.80 mm clamping thickness. Remove it after testing. |
+| Optional lettering check | [Look-Up-Test.stl](Hardware/Stand-v2/Look-Up-Test.stl) tests the engraving on your chosen plate and filament. |
+| Choose one stand | [Plain](Hardware/Stand-v2/Overhead-Plain-v2.stl) or [LOOK UP](Hardware/Stand-v2/Overhead-Look-Up-v2.stl). Both fit the same Dial. |
+
+1. In **Bambu Studio**, choose your printer, installed nozzle, actual build plate and PLA profile. Import the test ring from `Hardware/Stand-v2`. For a P1S with a 0.4 mm nozzle, start with **0.20 mm** layers including the first, **4 walls**, **5 top and 5 bottom layers**, **20% gyroid** and **supports off**.
+2. Click **Slice plate**. Check the first layer in **Preview**, then print. Let it cool. With USB unplugged, unscrew the large rear retaining nut by hand. Slide the test piece over the threaded body, then try the nut from behind. It should start easily and clamp the sample. Remove the nut and sample. If the hole binds, check for a flared first layer before printing the full stand.
+3. Import one stand. Keep the broad front face flat against the bed, with the foot rising diagonally. For the engraved version, print the small lettering sample first. The letters look reversed from above on layer one. Leave them that way.
+4. Slice and inspect the first four layers and the sloping foot. Each new layer of the foot should overlap the previous one. Print and let the part cool. [See the orientation diagram and fit dimensions](HOW-IT-WORKS.md#why-the-stand-prints-face-down).
+
+### Mount the Dial
+
+1. Disconnect USB. Leave the small screws and the Stamp-S3A module in place. Remove only the large threaded mounting nut if it is still on.
+2. Stand the print on its foot. Insert the Dial from the **front** with the orange face toward you, the top marker up and USB-C pointing down.
+3. Hold the body steady. Start the original nut from the rear and tighten it by hand until the body stays put. Stop if it binds. Turn the front ring through a full rotation and check that the screen still clicks.
+4. For an optional thread cover, follow the [R3 cap instructions](Hardware/Rear-Cap-R3/README.md). The **R3 test ring** checks grip on the exposed threads. It is a different part from the stand fit ring. Leave the original nut installed, align the notch with USB-C and avoid forcing the cap.
+5. Plug USB-C back in, route the cable loosely behind the stand and power it from a 5 V USB adapter. Confirm the connector seats fully, the stand rests flat and the live map returns after a restart.
+
+The screen enters standby after an hour of inactivity. Unplug USB for a full power-off on this USB-only build.
+
+## Troubleshooting
+
+### Enter download mode
+
+If uploads stall, close Serial Monitor and disconnect USB. On the back, find the **Stamp-S3A** module inside the orange frame. Look for the small **BTN / 0** marking near the middle of its printed label. This is **G0** (zero). Hold that button while plugging the USB data cable into the computer, then release it. Reselect the port if it changed and click **Upload**. After the upload, reconnect normally with G0 released if the screen stays blank. [M5Stack’s illustrated upload guide](https://docs.m5stack.com/en/arduino/m5dial/program)
+
+| Symptom | What to check |
+| --- | --- |
+| No port, even though the screen lights up | Try a known data cable and another USB port directly on the computer. Check [download mode](#enter-download-mode). |
+| `M5Dial` absent from the board menu | Check the full index URL and install the M5Stack board package in step 3. |
+| `M5Dial.h: No such file or directory` | Install the M5Dial library and dependencies in step 4. Check that you opened the whole sketch folder. |
+| Sketch too large | Recheck **both** Flash Size and Partition Scheme in step 5. Changing boards can reset those settings. |
+| Still seeing `DEMO` or `EDIT CONFIG` | Check which sketch you opened, set `DEMO` to `false`, replace the placeholder network name, save and upload again. |
+| Stuck on `Checking for WiFi` | Check the network name, case, password and 2.4 GHz availability. Try a compatible hotspot without a sign-in page. |
+| Stuck on `Syncing clock` or `NETWORK / TLS` | Try a network that allows internet time and HTTPS. Keep certificate checks enabled. |
+| `HTTP 429` | Leave it powered and wait five minutes for the automatic retry. |
+| `NO TARGETS` | The feed responded. Zoom out to 25 NM and compare with the [adsb.fi map](https://globe.adsb.fi/). |
+| `STALE` or `CHECK DATA` | Old or incomplete traffic was discarded. Check internet access and wait for a fresh response. |
+| `searching`, `route unknown` or the wrong airport | Keep one airline card open. Check the [route diagnostics](HOW-IT-WORKS.md#check-a-questionable-route) before changing Wi-Fi or reflashing. |
+| Screen goes dark or the power bank switches off | Tap or click to wake. If it lost power, use a wall adapter or a bank with an always-on mode. |
+
+[Back to the project](README.md) · [Explore the internals and edit the code](HOW-IT-WORKS.md)
