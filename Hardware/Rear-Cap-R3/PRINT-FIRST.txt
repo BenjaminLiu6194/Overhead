@@ -1,0 +1,39 @@
+OVERHEAD   /   M5 DIAL REAR CAP   /   GRIP R3
+All dimensions are in millimeters.
+
+1   Print the test ring first
+    Load Grip-R3-Test.stl in Bambu Studio. Choose the P1S, a 0.4 mm
+    nozzle and PLA. Use 100% scale, 0.20 mm layers, 3 wall loops,
+    4 top and bottom layers and 20% infill. Turn off brim and supports.
+    Keep the supplied orientation. The flat annular back rests on the
+    bed and the wide flared entry faces up. Let it cool before removal.
+
+2   Check the hold
+    Unplug USB-C. Leave the orange retaining nut in place. Remove any
+    stray filament from the four slots. Make sure the arms can move.
+    Support the stand and align the USB opening with the port.
+    Slide the wide, flared side over the threads first. Apply even,
+    light pressure around the rim until it reaches the nut.
+    Stop if it binds, the arms whiten or the stand starts to bend.
+    Over a soft surface, check that it stays put and resists a light pull.
+
+3   Print one cap
+    If the ring passes, use the same settings and orientation for
+    Grip-R3-Cap.stl (airplane engraving down) or Grip-R3-Plain.stl
+    (plain face down). Check the cable fits freely after installation.
+    If the ring still slips, measure the outside diameter across the
+    thread peaks and the length exposed beyond the nut before resizing.
+
+Design notes
+    The four spring arms are 1.70 mm thick. Two ribs per arm bring
+    the unloaded diameter across opposing grip points to 40.40 mm,
+    1.30 mm smaller than Extra. The fixed bore is 44.40 mm.
+    The outer diameter is 52 mm. The 12 mm total height includes a
+    1.60 mm back and 10.40 mm cavity. The USB opening is 16 mm wide.
+    The test ring has the same grip geometry with a central cutout.
+    The closed cap can feel slightly different. Fit has been checked
+    digitally and still needs to be confirmed on your printed part.
+
+    CAD/Grip-R3-Cap.step is the engraved solid.
+    CAD/OverheadGrip.py regenerates the models with CadQuery 2.8.
+    Run it in a fresh folder with Python. It writes to ./out/.

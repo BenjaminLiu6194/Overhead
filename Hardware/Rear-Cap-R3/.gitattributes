@@ -1,0 +1,3 @@
+# Keep generated CAD and mesh exports byte-identical across platforms.
+*.step binary
+*.stl binary

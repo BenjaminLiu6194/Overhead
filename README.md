@@ -6,6 +6,8 @@ Christmas gift for the goat Ethan Chu, also known as Avgeek Ethan.
 
 **[Start here to edit the code and upload to the Dial](START-HERE.md)**
 
+[Print the R3 rear cap and test ring](Hardware/Rear-Cap-R3)
+
 ## Try it in demo mode
 
 V4 starts with simulated traffic and works offline. Tap the yellow plane near the center to open **UAL857**. You’ll see a Boeing 777-300ER on a sample flight from San Francisco (SFO) to Shanghai Pudong (PVG). Turn the ring to browse other planes, then tap to return to the radar.
