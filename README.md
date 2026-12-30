@@ -1,4 +1,4 @@
-# Overhead V4
+# Overhead
 
 A desktop flight radar for the M5Stack Dial v1.1. Identify the plane you can hear outside or look back at what flew overhead.
 
