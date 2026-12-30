@@ -1,15 +1,22 @@
-# M5Stack Dial rear cap · R3
+# Overhead rear cap · R3
 
-This optional press-fit cover slides over the threads exposed behind the stand. Leave the orange retaining nut in place. The USB-C cable fits through the bottom notch.
+Print **one [Grip-R3-Cap.stl](Grip-R3-Cap.stl)** for each stand. This is the extra-firm cap that held securely on the original build. The four spring arms each have two raised teeth that grip the threads behind the Dial’s orange retaining ring.
 
-![The engraved back and the four ribbed spring arms inside the cap](Preview.png)
+![The airplane engraving on the back and the four toothed spring arms inside the R3 cap](Preview.png)
 
-## Check the fit first
+## Print the cap
 
-1. Print the [full-height test ring](Grip-R3-Test.stl) in PLA. On a Bambu P1S, use a 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4 top and bottom layers, 20% infill and 100% scale. Keep the flat back on the bed and the wide opening up. Turn off supports and brim.
-2. Let the ring cool, clear the four slots and unplug the Dial. Align the notch with the USB-C port. Press the flared opening over the threads until the ring reaches the nut. Stop if it binds or the plastic turns white.
-3. If the ring resists a light pull, print the [engraved cap](Grip-R3-Cap.stl) or [plain cap](Grip-R3-Plain.stl) with the same settings. Check that the cable seats fully.
+Use PLA in Bambu Studio. For a Bambu Lab P1S with a 0.4 mm nozzle, start with **100% scale**, 0.20 mm layers, 3 wall loops, 4 top and bottom layers and 20% infill. Leave supports and brim off. Place the engraved airplane against the bed with the open side up.
 
-R3 reduces the grip diameter from 41.7 to 40.4 mm and thickens the spring arms from 1.3 to 1.7 mm. The test ring and caps share the same grip geometry. The closed back can change the stiffness, so confirm the fit on your own Dial.
+## Fit it to the stand
 
-See [print notes and dimensions](PRINT-FIRST.txt), the [editable STEP model](CAD/Grip-R3-Cap.step) or the [CadQuery source](CAD/OverheadGrip.py). Run `python CAD/OverheadGrip.py` from this directory with CadQuery 2.8 installed to regenerate the models in `out/`.
+1. Let the cap cool. Clear any loose strands from the four slots so the arms can flex.
+2. Unplug USB. [Mount the Dial in the stand](../../START-HERE.md#mount-the-dial) and hand-tighten the original orange retaining ring. The ring holds the Dial in place. Leave it installed.
+3. Line up the 16 mm notch with the USB-C socket. Support the stand and press evenly on the cap’s rim, open side first, until it reaches the retaining ring.
+4. Give the cap a gentle pull. It should stay seated. Reconnect USB-C and check that the plug seats fully, the front dial turns freely and the screen clicks.
+
+If the cap binds or the PLA turns white, stop pressing. Check the notch alignment, clear the spring slots and confirm the model was sliced at 100%. If it slips off, check that the teeth printed cleanly and the retaining ring is fully seated.
+
+[Dimensions and print settings](PRINT-FIRST.txt) · [STEP model](CAD/Grip-R3-Cap.step) · [CadQuery source](CAD/OverheadGrip.py)
+
+To regenerate the cap, install CadQuery 2.8 and run `python CAD/OverheadGrip.py` from this folder. It writes the STL and STEP files to `out/`.

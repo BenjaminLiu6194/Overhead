@@ -1,39 +1,26 @@
-OVERHEAD   /   M5 DIAL REAR CAP   /   GRIP R3
-All dimensions are in millimeters.
+OVERHEAD   /   R3 EXTRA-FIRM REAR CAP
 
-1   Print the test ring first
-    Load Grip-R3-Test.stl in Bambu Studio. Choose the P1S, a 0.4 mm
-    nozzle and PLA. Use 100% scale, 0.20 mm layers, 3 wall loops,
-    4 top and bottom layers and 20% infill. Turn off brim and supports.
-    Keep the supplied orientation. The flat annular back rests on the
-    bed and the wide flared entry faces up. Let it cool before removal.
+Print one Grip-R3-Cap.stl for each stand. The toothed grip held securely
+on the original build. Check the fit on your print before reconnecting USB.
 
-2   Check the hold
-    Unplug USB-C. Leave the orange retaining nut in place. Remove any
-    stray filament from the four slots. Make sure the arms can move.
-    Support the stand and align the USB opening with the port.
-    Slide the wide, flared side over the threads first. Apply even,
-    light pressure around the rim until it reaches the nut.
-    Stop if it binds, the arms whiten or the stand starts to bend.
-    Over a soft surface, check that it stays put and resists a light pull.
+Bambu Lab P1S starting settings
+    PLA, 0.4 mm nozzle, 0.20 mm layers, 100% scale
+    3 wall loops, 4 top and 4 bottom layers, 20% infill
+    Supports off, brim off, airplane engraving down, opening up
 
-3   Print one cap
-    If the ring passes, use the same settings and orientation for
-    Grip-R3-Cap.stl (airplane engraving down) or Grip-R3-Plain.stl
-    (plain face down). Check the cable fits freely after installation.
-    If the ring still slips, measure the outside diameter across the
-    thread peaks and the length exposed beyond the nut before resizing.
+Assembly
+    Unplug USB. Mount the Dial with its original orange retaining ring.
+    Leave the ring in place. Clear any loose strands from the cap slots.
+    Align the notch with USB-C and press the rim gently and evenly until
+    the cap reaches the ring. Stop if the plastic binds or turns white.
+    Check that the cap resists a light pull and that USB-C seats fully.
 
-Design notes
-    The four spring arms are 1.70 mm thick. Two ribs per arm bring
-    the unloaded diameter across opposing grip points to 40.40 mm,
-    1.30 mm smaller than Extra. The fixed bore is 44.40 mm.
-    The outer diameter is 52 mm. The 12 mm total height includes a
-    1.60 mm back and 10.40 mm cavity. The USB opening is 16 mm wide.
-    The test ring has the same grip geometry with a central cutout.
-    The closed cap can feel slightly different. Fit has been checked
-    digitally and still needs to be confirmed on your printed part.
-
-    CAD/Grip-R3-Cap.step is the engraved solid.
-    CAD/OverheadGrip.py regenerates the models with CadQuery 2.8.
-    Run it in a fresh folder with Python. It writes to ./out/.
+Dimensions in millimeters
+    Outside diameter                    52.00
+    Overall depth                       12.00
+    Inside depth                        10.40
+    Back thickness                       1.60
+    Fixed bore diameter                 44.40
+    Free diameter across grip teeth     40.40
+    Spring arm thickness                 1.70
+    USB-C notch width                   16.00

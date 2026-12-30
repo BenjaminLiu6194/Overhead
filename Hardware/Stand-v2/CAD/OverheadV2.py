@@ -436,6 +436,5 @@ if __name__=='__main__':
     parser.add_argument('--bore',type=float,default=BORE)
     options=parser.parse_args()
     options.out.mkdir(exist_ok=True,parents=True)
-    test_tile().save(options.out/'Look-Up-Test')
     stand(options.bore,False).save(options.out/'Overhead-Plain-v2',step=True)
     stand(options.bore,True).save(options.out/'Overhead-Look-Up-v2',step=True)

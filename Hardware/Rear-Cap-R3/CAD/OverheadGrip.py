@@ -1,5 +1,5 @@
 """Rear cap R3 for Overhead / M5 Dial. Units mm. Run with CadQuery 2.8.
-The test part is a full cap with only the central disc cut out.
+Export the tested toothed cap with the recessed airplane on the back.
 """
 from pathlib import Path
 from math import cos, sin, radians
@@ -100,9 +100,4 @@ def save(w, name, step=True):
 
 if __name__=='__main__':
     OUT.mkdir(exist_ok=True)
-    base=body()
-    save(base,'Grip-R3-Plain',False)
-    cap=jet(base)
-    save(cap,'Grip-R3-Cap')
-    ring=cap.cut(cq.Workplane('XY',origin=(0,0,-1)).circle(18.75).extrude(H+2))
-    save(ring,'Grip-R3-Test',False)
+    save(jet(body()),'Grip-R3-Cap')

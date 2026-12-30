@@ -1,4 +1,4 @@
-# How Overhead V4 works
+# How Overhead works
 
 [Overview](README.md) · [Build and upload](START-HERE.md) · [Controls](START-HERE.md#test-the-controls)
 
@@ -23,7 +23,7 @@ The [M5Stack Dial v1.1](https://docs.m5stack.com/en/core/Dial_v1.1) contains an 
 
 Overhead includes an off-by-default output for a [three-LED M5Stack Unit RGB, U003](https://docs.m5stack.com/en/unit/Unit_RGB). This is separate from the screen.
 
-1. Disconnect USB and leave the decorative rear cap off so the connector stays accessible.
+1. Disconnect USB before accessing PORT.B. The standard cap has a USB-C notch only. This expansion needs clearance for a second cable, so check the connector position and adapt the cap before printing if needed.
 2. Use the keyed four-wire HY2.0-4P cable to connect the RGB unit to **black PORT.B**. The cable carries ground on black, 5 V on red and LED data on yellow (GPIO2). The unit leaves white unused.
 3. In Arduino IDE’s Library Manager, install **Adafruit NeoPixel**. Change `#define USE_BEACON 0` to `#define USE_BEACON 1` in [Config.h](Overhead/Config.h) and upload again.
 4. With the default `NEAR_NM` of 1.0, the unit glows amber when the nearest plane is within 1 NM. It clears when traffic leaves the radius, data goes stale or the display enters standby. The demo starts with an aircraft inside the radius.
@@ -76,7 +76,7 @@ North is up. The white center is the saved location. The three rings mark one th
 
 ## How the destination is chosen
 
-The traffic feed can tell the Dial that a plane is transmitting `UAL857`. A callsign alone can correspond to a reused flight number, an old schedule or a trip with several stops. V4 checks the candidate airports before displaying them.
+The traffic feed can tell the Dial that a plane is transmitting `UAL857`. A callsign alone can correspond to a reused flight number, an old schedule or a trip with several stops. Overhead checks the candidate airports before displaying them.
 
 ### Two route sources
 
@@ -138,15 +138,15 @@ The [plain stand](Hardware/Stand-v2/Overhead-Plain-v2.stl) and [LOOK UP stand](H
 
 In print orientation the foot rises **60° above the bed**. At a 0.20 mm layer height, each layer shifts sideways by about 0.115 mm. A 0.45 mm line still overlaps about 74% of the line below it. This is why the suggested setup starts with supports off. Check the actual toolpaths in your slicer. The 0.60 mm recessed letters close over on layer four at that layer height.
 
-| Part | What it tests or changes |
-| --- | --- |
-| [Stand fit ring](Hardware/Stand-v2/Stand-Fit-Ring.stl) | Confirms the threaded body passes through and the stock nut can clamp the panel. Remove the sample before fitting the stand. |
-| [Lettering sample](Hardware/Stand-v2/Look-Up-Test.stl) | Checks first-layer adhesion and legibility of the engraved face. |
-| [R3 grip ring and cap](Hardware/Rear-Cap-R3/README.md) | The ring tests spring grip on exposed threads **after** the nut is installed. The optional cap covers them. Keep its 16 mm notch aligned with USB-C. |
+### How the stand and cap fit together
 
-If the opening needs adjustment, measure the printed test piece first. The [stand generator](Hardware/Stand-v2/CAD/OverheadV2.py) accepts a bore diameter in millimeters. From the repository root, run `python3 Hardware/Stand-v2/CAD/OverheadV2.py --out build --bore 45.10` with Python 3. It generates the stands and lettering sample. Use the STL files for printing and the upright STEP solids for CAD. Scaling the whole stand also changes the clamping thickness.
+The stock orange retaining ring clamps the Dial to either stand. The [extra-firm R3 rear cap](Hardware/Rear-Cap-R3/Grip-R3-Cap.stl) then presses over the exposed threads. Its four spring arms each carry two teeth. These flex over the thread peaks and grip them from opposite sides. The toothed design held securely on the original build.
 
-[Print settings and assembly order](START-HERE.md#print-the-stand) · [M5Stack dimension drawing](https://docs.m5stack.com/en/core/Dial_v1.1#model-size)
+The stand’s 45.10 mm opening lets the threaded body pass through. The cap measures 40.40 mm across the unloaded teeth so they spring outward during installation. Keep both parts at 100% scale. Align the 16 mm notch with USB-C and follow the [cap fitting instructions](Hardware/Rear-Cap-R3/README.md).
+
+For a custom opening, the [stand generator](Hardware/Stand-v2/CAD/OverheadV2.py) accepts a bore diameter in millimeters. From the repository root, run `python3 Hardware/Stand-v2/CAD/OverheadV2.py --out build --bore 45.10` with Python 3. It generates both stand designs. Use the STL files for printing and the upright STEP solids for CAD. Scaling the whole stand would also change the clamping thickness.
+
+[Print settings and assembly order](START-HERE.md#print-the-stand-and-cap) · [M5Stack dimension drawing](https://docs.m5stack.com/en/core/Dial_v1.1#model-size)
 
 ## Where to edit
 

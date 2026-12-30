@@ -1,8 +1,8 @@
-# Build your own Overhead V4
+# Build your own Overhead
 
 [Overview](README.md) · [How it works](HOW-IT-WORKS.md) · [Troubleshooting](#troubleshooting)
 
-Get a working radar on the bare Dial first. The offline demo tests the hardware and upload. Live mode adds Wi-Fi and aircraft data. Print the stand after both work so the rear buttons and USB port stay easy to reach.
+Get a working radar on the bare Dial first. The offline demo tests the hardware and upload. Live mode adds Wi-Fi and aircraft data. Print the stand and rear cap after both work so the rear buttons and USB port stay easy to reach.
 
 [Parts](#1-gather-the-parts) · [Apps](#2-download-the-project-and-apps) · [Board package](#3-install-the-m5stack-board-package) · [Libraries](#4-install-the-arduino-libraries) · [USB](#5-connect-the-dial) · [Demo](#6-upload-the-offline-demo) · [Live mode](#7-switch-to-live-traffic) · [Printing](#8-print-and-assemble)
 
@@ -12,22 +12,24 @@ Get a working radar on the bare Dial first. The offline demo tests the hardware 
 
 | Quantity | Item | What to use it for |
 | --- | --- | --- |
-| 1 | [M5Stack Dial v1.1, SKU K130-V11](https://docs.m5stack.com/en/core/Dial_v1.1) | The complete round unit with Stamp-S3A, 8 MB flash, touchscreen, push button and rotating ring. Keep the threaded rear mounting nut for assembly. |
+| 1 | [M5Stack Dial v1.1, SKU K130-V11](https://docs.m5stack.com/en/core/Dial_v1.1) | The complete round unit with Stamp-S3A, 8 MB flash, touchscreen, push button and rotating ring. Keep the original orange retaining ring for assembly. |
 | 1 | USB-C **data** cable | Connect the USB-C end to the Dial. Use USB-A or USB-C at the computer end. A charging-only cable can light the screen but cannot upload code. |
 | 1 | Mac, Windows or Linux computer with internet | Install the tools and upload the firmware. The computer can be disconnected afterward. |
 | 1 | 5 V USB power source | Use the computer during setup. For the desk, reuse a USB wall adapter or a power bank that stays on at low current. |
 | 1 | Internet-connected 2.4 GHz Wi-Fi network | Needed for live traffic only. Have its name and password ready. Avoid networks requiring a browser sign-in. |
+| 1 | **Bambu Lab 3D printer** (P1S recommended) | Use a 0.4 mm nozzle and [Bambu Studio](https://bambulab.com/en/download/studio) to print the stand and rear cap. |
+| About 75 g | **PLA filament** (recommended) | Allow about 53 g for the stand and 9 g for the cap, with a little extra for the first layer and purge. Check your slicer’s estimate. |
 
-**For the enclosure** use a 3D printer or print service, PLA and the [stand files](Hardware/Stand-v2). The reference setup is a Bambu Lab P1S with a 0.4 mm nozzle. Allow about 75 g of PLA for one stand, the test pieces and one optional cap, plus extra for retries. A reference slice used about 53 g for the stand alone.
+Print **one stand and one rear cap** using the [files in step 8](#8-print-and-assemble). Keep the Dial’s original retaining ring for assembly.
 
 The basic build uses one cable. The display, controls and Wi-Fi are built in. Leave the green power terminal and both expansion ports empty. You can skip soldering, an antenna, a separate ESP32, a Raspberry Pi and an API subscription. The [external indicator light](HOW-IT-WORKS.md#optional-nearby-light) is optional.
 
 ## 2. Download the project and apps
 
-1. On the [Overhead repository](https://github.com/BenjaminLiu6194/Overhead), choose **Code → Download ZIP**. If someone gave you the project ZIP, start with that file. A private repository requires access to download.
+1. On the [Overhead repository](https://github.com/BenjaminLiu6194/Overhead), choose **Code → Download ZIP**. If someone gave you the project ZIP, start with that file. You can also [download the ZIP directly](https://github.com/BenjaminLiu6194/Overhead/archive/refs/heads/main.zip).
 2. Extract the entire ZIP. Open the folder containing this guide, then locate [Overhead/Overhead.ino](Overhead/Overhead.ino). Keep the inner folder named `Overhead` and leave the nine `.h` files beside the `.ino`. Arduino calls this folder a *sketch*.
 3. Install **[Arduino IDE 2](https://www.arduino.cc/en/software/)** for your operating system. These steps use the desktop application, tested with 2.3.11. Open it and let the first-time setup finish.
-4. If printing on a Bambu printer, install [Bambu Studio](https://bambulab.com/en/download/studio) ([official releases](https://github.com/bambulab/BambuStudio/releases)). You can leave it closed until step 8.
+4. For a Bambu Lab printer, install [Bambu Studio](https://bambulab.com/en/download/studio) ([official releases](https://github.com/bambulab/BambuStudio/releases)). You can leave it closed until step 8.
 
 You only need the Arduino app to program the Dial. It includes **Boards Manager** for the hardware and **Library Manager** for the code that drives it.
 
@@ -128,28 +130,39 @@ constexpr bool COARSE_QUERY = true;
 
 ## 8. Print and assemble
 
-### Print the stand
+### Print the stand and cap
 
-The three version labels refer to separate parts. **V4** is the firmware, **v2** is the stand, and **R3** is the optional rear cap. All supplied STL files use millimeters and are already oriented for the print bed. Keep **100% scale**.
+Choose one of the two stand styles. Print the same extra-firm R3 cap for either stand. Both stands fit the Dial’s original retaining ring. No additional printed ring is needed.
 
-| Print in this order | File and purpose |
-| --- | --- |
-| Check the opening | [Stand-Fit-Ring.stl](Hardware/Stand-v2/Stand-Fit-Ring.stl) tests the 45.10 mm hole and 2.80 mm clamping thickness. Remove it after testing. |
-| Optional lettering check | [Look-Up-Test.stl](Hardware/Stand-v2/Look-Up-Test.stl) tests the engraving on your chosen plate and filament. |
-| Choose one stand | [Plain](Hardware/Stand-v2/Overhead-Plain-v2.stl) or [LOOK UP](Hardware/Stand-v2/Overhead-Look-Up-v2.stl). Both fit the same Dial. |
+| Part | Quantity | STL |
+| --- | --- | --- |
+| Stand | 1 | [Plain](Hardware/Stand-v2/Overhead-Plain-v2.stl) or [LOOK UP](Hardware/Stand-v2/Overhead-Look-Up-v2.stl) |
+| Rear cap | 1 | [Extra-firm R3 with grip teeth](Hardware/Rear-Cap-R3/Grip-R3-Cap.stl) |
 
-1. In **Bambu Studio**, choose your printer, installed nozzle, actual build plate and PLA profile. Import the test ring from `Hardware/Stand-v2`. For a P1S with a 0.4 mm nozzle, start with **0.20 mm** layers including the first, **4 walls**, **5 top and 5 bottom layers**, **20% gyroid** and **supports off**.
-2. Click **Slice plate**. Check the first layer in **Preview**, then print. Let it cool. With USB unplugged, unscrew the large rear retaining nut by hand. Slide the test piece over the threaded body, then try the nut from behind. It should start easily and clamp the sample. Remove the nut and sample. If the hole binds, check for a flared first layer before printing the full stand.
-3. Import one stand. Keep the broad front face flat against the bed, with the foot rising diagonally. For the engraved version, print the small lettering sample first. The letters look reversed from above on layer one. Leave them that way.
-4. Slice and inspect the first four layers and the sloping foot. Each new layer of the foot should overlap the previous one. Print and let the part cool. [See the orientation diagram and fit dimensions](HOW-IT-WORKS.md#why-the-stand-prints-face-down).
+1. In **Bambu Studio**, select your printer, installed nozzle, build plate and PLA profile. Use one plate per part so you can apply the different wall settings below. Each STL is in millimeters and already oriented for printing.
+2. Import the stand. Keep its broad front face on the bed, with the foot rising diagonally. On the LOOK UP version the lettering appears reversed from above on layer one. Leave it that way. [See the orientation diagram](HOW-IT-WORKS.md#why-the-stand-prints-face-down).
+3. Import the cap on the second plate with the airplane engraving against the bed and the opening facing up. Keep the four slots around the spring arms clear of supports.
+4. Apply the following starting settings for a **Bambu Lab P1S with a 0.4 mm nozzle and PLA**.
+
+| Bambu Studio setting | Stand | Rear cap |
+| --- | --- | --- |
+| Scale | 100% | 100% |
+| First and subsequent layer heights | 0.20 mm | 0.20 mm |
+| Wall loops | 4 | 3 |
+| Top and bottom layers | 5 each | 4 each |
+| Infill | 20% gyroid | 20% |
+| Supports | Off | Off |
+| Brim | Off | Off |
+
+**Before printing**, click **Slice plate** for each part. In **Preview**, check that the sloping foot overlaps the layer below and the cap’s four arms are separate from the surrounding wall along their slots. Print both parts and let them cool before removal.
 
 ### Mount the Dial
 
-1. Disconnect USB. Leave the small screws and the Stamp-S3A module in place. Remove only the large threaded mounting nut if it is still on.
-2. Stand the print on its foot. Insert the Dial from the **front** with the orange face toward you, the top marker up and USB-C pointing down.
-3. Hold the body steady. Start the original nut from the rear and tighten it by hand until the body stays put. Stop if it binds. Turn the front ring through a full rotation and check that the screen still clicks.
-4. For an optional thread cover, follow the [R3 cap instructions](Hardware/Rear-Cap-R3/README.md). The **R3 test ring** checks grip on the exposed threads. It is a different part from the stand fit ring. Leave the original nut installed, align the notch with USB-C and avoid forcing the cap.
-5. Plug USB-C back in, route the cable loosely behind the stand and power it from a 5 V USB adapter. Confirm the connector seats fully, the stand rests flat and the live map returns after a restart.
+1. Disconnect USB. Leave the small screws and the Stamp-S3A module in place. Unscrew the large orange retaining ring from the back of the Dial.
+2. Stand the print on its foot. Slide the threaded body in from the **front**, with the orange face toward you, the top marker up and USB-C pointing down.
+3. Thread the original ring back on from behind. Tighten it by hand until the body stays put. Turn the front ring through a full rotation and check that the screen still clicks.
+4. Leave the retaining ring installed. Clear loose strands from the [toothed cap](Hardware/Rear-Cap-R3/README.md) and align the notch with USB-C. Press the open end over the exposed threads until the rim meets the retaining ring. Stop if it binds or the plastic turns white.
+5. Check that the cap stays seated under a gentle pull. Plug USB-C back in, route the cable loosely behind the stand and power it from a 5 V USB adapter. Confirm the plug seats fully, the stand rests flat and the live map returns.
 
 The screen enters standby after an hour of inactivity. Unplug USB for a full power-off on this USB-only build.
 

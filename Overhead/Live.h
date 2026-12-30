@@ -42,7 +42,7 @@ inline int getJson(const char* url,esp_err_t (*callback)(esp_http_client_event_t
   cfg.event_handler = callback;
   cfg.timeout_ms = timeout;
   cfg.buffer_size = 2048;
-  cfg.user_agent = "Overhead-M5Dial/4.0";
+  cfg.user_agent = "Overhead-M5Dial";
   cfg.disable_auto_redirect = true;
 #if defined(CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL) || defined(CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN)
   cfg.crt_bundle_attach = esp_crt_bundle_attach;
