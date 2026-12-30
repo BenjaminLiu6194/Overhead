@@ -6,7 +6,10 @@ Hear a plane outside? Turn the ring to zoom in, tap the aircraft to identify it,
 
 Christmas gift for the GOAT and my friend Ethan Chu, also known as [Avgeek Ethan](https://www.youtube.com/@AvgeekEthan/shorts).
 
-**[Build instructions](START-HERE.md)** · **[Feature documentation](HOW-IT-WORKS.md)**
+| I want to… | Start here |
+| --- | --- |
+| Build my own | [Build instructions](START-HERE.md) |
+| Understand the design | [Feature documentation](HOW-IT-WORKS.md) |
 
 <p align="center">
   <img src="Hardware/Stand-v2/Plain-Preview.png" width="260" alt="Overhead flight radar on the plain desk stand">
