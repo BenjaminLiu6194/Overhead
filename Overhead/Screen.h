@@ -138,7 +138,18 @@ inline const char* operatorName(const Plane& p,const Route* r){
     "ASA ALASKA AIRLINES","DAL DELTA AIR LINES","SKW SKYWEST","JBU JETBLUE",
     "ACA AIR CANADA","FFT FRONTIER","FDX FEDEX","UPS UPS","ANA ALL NIPPON AIRWAYS",
     "JAL JAPAN AIRLINES","CPA CATHAY PACIFIC","SIA SINGAPORE AIRLINES","BAW BRITISH AIRWAYS",
-    "DLH LUFTHANSA","EVA EVA AIR","KAL KOREAN AIR","UAE EMIRATES","QFA QANTAS"};
+    "DLH LUFTHANSA","EVA EVA AIR","KAL KOREAN AIR","UAE EMIRATES","QFA QANTAS",
+    "QXE HORIZON AIR","VOI VOLARIS","JSX JSX","ANZ AIR NEW ZEALAND","HAL HAWAIIAN AIRLINES",
+    "AFR AIR FRANCE","VIR VIRGIN ATLANTIC","WJA WESTJET","SCX SUN COUNTRY","AMX AEROMEXICO",
+    "CFG CONDOR","CAL CHINA AIRLINES","FBU FRENCH BEE","KLM KLM","QTR QATAR AIRWAYS","SWR SWISS",
+    "JZA AIR CANADA JAZZ","AIC AIR INDIA","CKS KALITTA AIR","MXY BREEZE AIRWAYS",
+    "TAI AVIANCA EL SALVADOR","AAR ASIANA AIRLINES","ATN AIR TRANSPORT INTL","IBE IBERIA",
+    "TAP TAP PORTUGAL","FLE FLAIR AIRLINES","PAL PHILIPPINE AIRLINES","THY TURKISH AIRLINES",
+    "CES CHINA EASTERN","CSN CHINA SOUTHERN","POE PORTER AIRLINES","ABX ABX AIR","GTI ATLAS AIR",
+    "NCA NIPPON CARGO","LOT LOT POLISH AIRLINES","TZP ZIPAIR TOKYO","AAY ALLEGIANT AIR",
+    "CCA AIR CHINA","CMP COPA AIRLINES","VIV VIVA","ITY ITA AIRWAYS","ELY EL AL",
+    "CHH HAINAN AIRLINES","SAS SAS","SJX STARLUX AIRLINES","ICE ICELANDAIR","EIN AER LINGUS",
+    "TSC AIR TRANSAT"};
   for(auto s:names) if(!strncmp(p.label,s,3)) return s+4;
   return "";
 }
@@ -155,13 +166,27 @@ inline void card(const Plane &p,bool history,int index,int total) {
   label(b,14,C_ICE);
   const char* airline=operatorName(p,r);
   label(*airline?airline:(p.hasCall?"CALLSIGN":"AIRCRAFT ID"),28,C_SNOW);
-  if(r && r->valid) snprintf(b,sizeof b,"%.11s   %s -> %s",p.label,r->from,r->to);
-  else snprintf(b,sizeof b,"%.11s%s",p.label,r && r->loading?"   ...":"");
+  if(r && r->valid) snprintf(b,sizeof b,"%.11s   %s -> %s",p.label,r->from.code,r->to.code);
+  else snprintf(b,sizeof b,"%.11s%s",p.label,
+                !r?"":r->loading?"   searching":"   route unknown");
   label(b,41,C_GOLD);
-  drawProfile(art,51);
-  if(art.code[0]=='?') snprintf(b,sizeof b,"TYPE  %s",*p.type?p.type:"UNKNOWN");
-  else snprintf(b,sizeof b,"%s  /  %s",art.name,p.type);
-  label(b,104,C_MINT);
+  if (art.code[0]=='?') {
+    // Keep the feed's raw type separate from the model and the route.
+    const bool hasCode=*p.type && strcmp(p.type,"?") && strcmp(p.type,"P");
+    int cy=hasCode?66:72;
+    canvas.drawCircle(120,cy,10,C_TEAL);
+    canvas.drawCircle(120,cy,6,C_TEAL);
+    canvas.fillCircle(120,cy,2,C_MINT);
+    label("No aircraft model found",cy+18,C_MINT);
+    if (hasCode) {
+      snprintf(b,sizeof b,"ICAO  %.7s",p.type);
+      label(b,101,C_ICE);
+    }
+  } else {
+    drawProfile(art,51);
+    snprintf(b,sizeof b,"%s  /  %s",art.name,p.type);
+    label(b,104,C_MINT);
+  }
   canvas.drawLine(38,117,202,117,C_TEAL);
   if(p.feet!=UNKNOWN_ALT)snprintf(alt,sizeof alt,"%d FT",p.feet);
   if(p.speed>=0 && p.speed<2000)snprintf(speed,sizeof speed,"%.0f KT",p.speed);

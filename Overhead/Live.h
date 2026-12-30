@@ -84,23 +84,40 @@ inline esp_err_t receiveRoute(esp_http_client_event_t* e){
   }
   return ESP_OK;
 }
+// One lookup. Each provider has its own back-off, so a rate limit at one never
+// silences the other.
+struct RouteSource { const char* name; bool (*parse)(Route&,const char*); uint32_t since=0, hold=0; };
+inline bool askRoute(RouteSource& src,Route& r,const char* url){
+  if(src.hold && uint32_t(millis()-src.since)<src.hold) return false;
+  routeSize=0;
+  const int status=getJson(url,receiveRoute,3500);
+  src.since=millis();
+  src.hold=status==429 || status==403 ? 300000 : 0;
+  bool ok=false;
+  if(status==200 && routeSize && routeSize<sizeof(routeBuf)){
+    routeBuf[routeSize]=0; ok=src.parse(r,routeBuf);
+  }
+  if(ok) Serial.printf("Route %s: %s -> %s (%s)\n",r.key.call,r.from.code,r.to.code,src.name);
+  else Serial.printf("Route %s: no match (%s, HTTP %d)\n",r.key.call,src.name,status);
+  return ok;
+}
 inline void serviceRoute(){
-  static uint32_t last=0,pause=0;
+  static RouteSource standing{"VRS",parseStandingData}, adsbdb{"ADSBDB",parseRoute};
+  static uint32_t last=0;
+  static bool asked=false;
+  if(asked && uint32_t(millis()-last)<1500) return;
   Route r;
-  if(pause==1500 && uint32_t(millis()-last)<pause)return;
   if(!routeJobs || !routeReplies || xQueueReceive(routeJobs,&r.key,0)!=pdTRUE ||
      r.key.generation!=selection.load())return;
-  if(uint32_t(millis()-last)>=pause){
-    char url[100];
+  // VRS standing data first (CC0, updated by spotters). ADSBDB fills the gaps.
+  char url[100];
+  snprintf(url,sizeof url,"https://vrs-standing-data.adsb.lol/routes/%.2s/%s.json",r.key.call,r.key.call);
+  r.valid=askRoute(standing,r,url);
+  if(!r.valid && r.key.generation==selection.load()){
     snprintf(url,sizeof url,"https://api.adsbdb.com/v0/callsign/%s",r.key.call);
-    routeSize=0;
-    int status=getJson(url,receiveRoute,3500);
-    last=millis();
-    pause=status==429 || status==403 ? 300000 : 1500;
-    if(status==200 && routeSize && routeSize<sizeof(routeBuf)){
-      routeBuf[routeSize]=0;r.valid=parseRoute(r,routeBuf);
-    }
+    r.valid=askRoute(adsbdb,r,url);
   }
+  last=millis(); asked=true;
   r.received=millis();
   if(r.key.generation==selection.load())xQueueOverwrite(routeReplies,&r);
 }
@@ -133,14 +150,14 @@ inline void worker(void*) {
     msg.ok=false; msg.sky.count=0; msg.session=gen;
     uint32_t waitMs=2000;
     if (WiFi.status()!=WL_CONNECTED) {
-      strcpy(msg.status,"CHECK WI-FI");
+      strcpy(msg.status,"Checking for WiFi");
       if (millis()-lastTry>30000) { WiFi.reconnect(); lastTry=millis(); }
     } else if (!startedClock || time(nullptr)<1700000000) {
       if (!startedClock) {
         configTzTime(LOCAL_TZ,"time.cloudflare.com","pool.ntp.org","time.google.com");
         startedClock=true;
       }
-      strcpy(msg.status,"SYNC CLOCK");
+      strcpy(msg.status,"Syncing clock");
     } else if (uint32_t(millis()-retryFrom)<retryMs) {
       // Even a rapid off/on cycle respects the provider's rate limits.
       strcpy(msg.status,retryStatus);
